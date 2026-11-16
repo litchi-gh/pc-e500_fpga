@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 650" width="1040" height="650" font-family="'Segoe UI','Hiragino Sans','Noto Sans JP',sans-serif">
+  <title>PC-E500 on Tang Nano 20K の配線</title>
+  <style>
+    .bg { fill: #ffffff; }
+    .box { fill: #f7f7f9; stroke: #333; stroke-width: 1.5; }
+    .fpga { fill: #1f2328; stroke: #1f2328; }
+    .t { font-size: 15px; font-weight: 700; fill: #1f2328; }
+    .tw { font-size: 18px; font-weight: 700; fill: #ffffff; }
+    .sw { font-size: 12px; fill: #c9d1d9; }
+    .p { font-size: 12px; fill: #1f2328; }
+    .pw { font-size: 12px; fill: #ffffff; font-family: Consolas, 'Courier New', monospace; }
+    .n { font-size: 11px; fill: #57606a; }
+    .w { stroke-width: 2; fill: none; }
+    .oled { stroke: #0969da; }
+    .kbd { stroke: #1a7f37; }
+    .rp { stroke: #8250df; }
+    .snd { stroke: #bc4c00; }
+    .pwr { stroke: #cf222e; }
+    .gnd { stroke: #57606a; }
+    .doled { fill: #0969da; } .dkbd { fill: #1a7f37; } .drp { fill: #8250df; } .dsnd { fill: #bc4c00; }
+  </style>
+  <defs>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0969da"/></marker>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a7f37"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8250df"/></marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1040" height="650"/>
+
+  <!-- Tang Nano 20K -->
+  <rect class="fpga" x="330" y="30" width="360" height="580" rx="10"/>
+  <text class="tw" x="510" y="60" text-anchor="middle">Tang Nano 20K</text>
+  <text class="sw" x="510" y="80" text-anchor="middle">GW2AR-18（ピン番号 · ヘッダ）</text>
+
+  <!-- 左: OLED -->
+  <text class="pw" x="342" y="124">25 · J6-10  oled_sclk</text>
+  <text class="pw" x="342" y="154">26 · J6-11  oled_sdin</text>
+  <text class="pw" x="342" y="184">27 · J6-8   oled_dc</text>
+  <text class="pw" x="342" y="214">28 · J6-9   oled_cs_n</text>
+  <text class="pw" x="342" y="244">29 · J6-12  oled_res_n</text>
+  <!-- 左: キーボード -->
+  <text class="pw" x="342" y="394">73 · J6-1   kbd_ser</text>
+  <text class="pw" x="342" y="424">74 · J6-2   kbd_clk</text>
+  <text class="pw" x="342" y="454">77 · J6-5   kbd_lat</text>
+  <text class="pw" x="342" y="484">30 · J6-13  kbd_qh</text>
+  <text class="pw" x="342" y="524">3.3V · J6-19</text>
+  <text class="pw" x="342" y="554">GND  · J6-20</text>
+  <!-- 右: RP2040 -->
+  <text class="pw" x="678" y="124" text-anchor="end">link_rx  J6-14 · 31</text>
+  <text class="pw" x="678" y="154" text-anchor="end">link_tx   J5-5 · 42</text>
+  <text class="pw" x="678" y="194" text-anchor="end">5V · J5-1</text>
+  <text class="pw" x="678" y="224" text-anchor="end">GND · J5-2</text>
+  <!-- 右: ブザー -->
+  <text class="pw" x="678" y="384" text-anchor="end">beep_p   J6-3 · 75</text>
+  <text class="pw" x="678" y="444" text-anchor="end">beep_n   J5-3 · 76</text>
+  <!-- 基板上 -->
+  <text class="sw" x="510" y="580" text-anchor="middle">基板上: microSD（ROM・RAM の保存・X: ドライブ）</text>
+  <text class="sw" x="510" y="598" text-anchor="middle">USB-C（BL616）: 書き込み・シリアル端末 115200bps</text>
+
+  <!-- OLED -->
+  <rect class="box" x="20" y="70" width="230" height="230" rx="6"/>
+  <text class="t" x="35" y="94">OLED SSD1322 256×64</text>
+  <text class="p" x="238" y="124" text-anchor="end">4  D0/CLK</text>
+  <text class="p" x="238" y="154" text-anchor="end">5  D1/DIN</text>
+  <text class="p" x="238" y="184" text-anchor="end">14  D/C#</text>
+  <text class="p" x="238" y="214" text-anchor="end">16  CS#</text>
+  <text class="p" x="238" y="244" text-anchor="end">15  RES#</text>
+  <text class="n" x="35" y="270">1 VSS=GND / 2 VCC_IN=5V / 3 NC</text>
+  <text class="n" x="35" y="288">6 (D2)=開放 / 7〜13=GND（4 線 SPI）</text>
+  <path class="w oled" d="M330,120 H250" marker-end="url(#ao)"/>
+  <path class="w oled" d="M330,150 H250" marker-end="url(#ao)"/>
+  <path class="w oled" d="M330,180 H250" marker-end="url(#ao)"/>
+  <path class="w oled" d="M330,210 H250" marker-end="url(#ao)"/>
+  <path class="w oled" d="M330,240 H250" marker-end="url(#ao)"/>
+
+  <!-- キーボード -->
+  <rect class="box" x="20" y="340" width="230" height="250" rx="6"/>
+  <text class="t" x="35" y="364">キーボード</text>
+  <text class="n" x="120" y="364">74HC595×2 + 74HC165</text>
+  <text class="p" x="238" y="394" text-anchor="end">595#1 SER(14)</text>
+  <text class="p" x="238" y="424" text-anchor="end">595 SRCLK(11) · 165 CLK(2)</text>
+  <text class="p" x="238" y="454" text-anchor="end">595 RCLK(12) · 165 SH/LD(1)</text>
+  <text class="p" x="238" y="484" text-anchor="end">165 QH(9)</text>
+  <text class="p" x="238" y="524" text-anchor="end">VCC（3 個の IC）</text>
+  <text class="p" x="238" y="554" text-anchor="end">GND</text>
+  <text class="n" x="35" y="578">KO→ダイオード→列 / KI→47kΩ→GND</text>
+  <path class="w kbd" d="M330,390 H250" marker-end="url(#ak)"/>
+  <path class="w kbd" d="M330,420 H250" marker-end="url(#ak)"/>
+  <path class="w kbd" d="M330,450 H250" marker-end="url(#ak)"/>
+  <path class="w kbd" d="M250,480 H330" marker-end="url(#ak)"/>
+  <path class="w pwr" d="M330,520 H250"/>
+  <path class="w gnd" d="M330,550 H250"/>
+
+  <!-- RP2040-Zero -->
+  <rect class="box" x="790" y="70" width="230" height="190" rx="6"/>
+  <text class="t" x="805" y="94">RP2040-Zero</text>
+  <text class="p" x="802" y="124">GP0（UART TX）</text>
+  <text class="p" x="802" y="154">GP1（UART RX）</text>
+  <text class="p" x="802" y="194">5V（VSYS）</text>
+  <text class="p" x="802" y="224">GND</text>
+  <text class="n" x="805" y="248">USB-C: PC（COM:）/ USB キーボード</text>
+  <text class="n" x="740" y="108" text-anchor="middle">UART 1Mbps</text>
+  <path class="w rp" d="M790,120 H690" marker-end="url(#ar)"/>
+  <path class="w rp" d="M690,150 H790" marker-end="url(#ar)"/>
+  <path class="w pwr" d="M690,190 H730 M752,190 H790"/>
+  <path d="M732,181 L732,199 L750,190 z" fill="#cf222e"/>
+  <path class="pwr" d="M750,181 V199" stroke-width="2.5"/>
+  <text class="n" x="741" y="176" text-anchor="middle">ショットキー</text>
+  <path class="w gnd" d="M690,220 H790"/>
+
+  <!-- ブザー -->
+  <rect class="box" x="790" y="330" width="230" height="150" rx="6"/>
+  <text class="t" x="805" y="354">圧電サウンダ</text>
+  <text class="n" x="805" y="372">発振回路なし（パッシブ）</text>
+  <rect x="868" y="398" width="34" height="34" rx="17" fill="#fff" stroke="#bc4c00" stroke-width="2"/>
+  <path class="w snd" d="M790,380 H885 V398"/>
+  <path class="w snd" d="M790,440 H860 V415 H868"/>
+  <text class="n" x="805" y="468">2 本を逆相に駆動（6.6Vpp）</text>
+  <path class="w snd" d="M690,380 H722 M758,380 H790"/>
+  <rect x="722" y="373" width="36" height="14" fill="#fff" stroke="#bc4c00" stroke-width="2"/>
+  <text class="n" x="740" y="366" text-anchor="middle">100Ω</text>
+  <path class="w snd" d="M690,440 H722 M758,440 H790"/>
+  <rect x="722" y="433" width="36" height="14" fill="#fff" stroke="#bc4c00" stroke-width="2"/>
+  <text class="n" x="740" y="426" text-anchor="middle">100Ω</text>
+
+  <!-- 凡例 -->
+  <text class="n" x="20" y="636">矢印は信号の向き。外付け部品は無くても動く（link_rx はプルアップ、kbd_qh はプルダウン）。ピンの正本は constr/pce500_hw.cst</text>
+</svg>

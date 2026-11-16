@@ -6,6 +6,10 @@ Sipeed Tang Nano 20K（Gowin GW2AR-18）上に FPGA で実装するプロジェ�
 
 **開発は終了している。** 本リポジトリは最終状態のスナップショットとして残す。
 
+<p>
+  <img src="docs/images/tang_nano_20k.jpg" alt="Tang Nano 20K に OLED・RP2040-Zero・ブザーの線をつないだところ" height="360">
+</p>
+
 - CPU: SC62015 を Verilog で一から実装。全 256 命令がゴールデンモデル（C++ エミュレータ）と一致
 - 表示: 3.12" OLED SSD1322（256x64、4 線 SPI）
 - 入力: PC のシリアル端末から打てる。USB キーボード（低速・フルスピード）は RP2040-Zero 経由
@@ -49,19 +53,39 @@ Sipeed Tang Nano 20K（Gowin GW2AR-18）上に FPGA で実装するプロジェ�
 | 3.12" OLED SSD1322 256x64（16 ピン） | 任意。3.3V ロジック・4 線 SPI に設定できる品 |
 | RP2040-Zero + ショットキーダイオード | 任意。PC との COM:（USB シリアル）と USB キーボード。USB-C に挿した相手で使い分ける（[docs/SERIAL.md](docs/SERIAL.md)） |
 | 圧電サウンダ（発振回路なし）+ 100Ω x2 | 任意。BEEP 用 |
-| 74HC595 x2 + 74HC165 + タクトスイッチ 89 個 + ダイオード 12 本 + 47kΩ x8 | 任意。本物のキーボード用（[docs/KEYBOARD.md](docs/KEYBOARD.md)） |
+| 74HC595 x2 + 74HC165 + タクトスイッチ 90 個 + ダイオード 12 本 + 47kΩ x8 | 任意。本物のキーボード用（[docs/KEYBOARD.md](docs/KEYBOARD.md)） |
 
-配線（詳細は [docs/BOARD.md](docs/BOARD.md)）:
+## 接続
 
-| 機能 | FPGA ピン |
-|---|---|
-| OLED CLK / DIN / D/C# / CS# / RES# | 25 / 26 / 27 / 28 / 29（OLED 側 4 / 5 / 14 / 16 / 15） |
-| RP2040-Zero | GP0 → 31（J6-14）、GP1 ← 42（J5-5）（UART 1Mbps）、GND、5V（ダイオードを通して） |
-| ブザー | 75 ─ 100Ω ─ 圧電サウンダ ─ 100Ω ─ 76（逆相に駆動） |
-| キーボード | SER / CLK / LAT = 73 / 74 / 77、165 の QH = 30（4 本。ON は行列の KO11 × KI1） |
-| シリアル | 基板の USB シリアル（配線不要） |
+![Tang Nano 20K と外付け部品の配線図](docs/images/wiring.svg)
 
-OLED の CLK と DIN を取り違えると、画面は黒いままで何も出ない（[docs/BOARD.md](docs/BOARD.md)）。
+| 相手 | 相手のピン | 向き | FPGA ピン | ヘッダ | 信号名 |
+|---|---|---|---|---|---|
+| OLED | 4 D0/CLK | ← | 25 | J6-10 | `oled_sclk` |
+| OLED | 5 D1/DIN | ← | 26 | J6-11 | `oled_sdin` |
+| OLED | 14 D/C# | ← | 27 | J6-8 | `oled_dc` |
+| OLED | 16 CS# | ← | 28 | J6-9 | `oled_cs_n` |
+| OLED | 15 RES# | ← | 29 | J6-12 | `oled_res_n` |
+| OLED | 1 VSS / 2 VCC_IN | | GND / 5V | J5-2 / J5-1 | 電源 |
+| OLED | 7〜13 | | GND | | 6 番（D2）は開放、3 番は NC |
+| RP2040-Zero | GP0（UART TX） | → | 31 | J6-14 | `link_rx`（1Mbps） |
+| RP2040-Zero | GP1（UART RX） | ← | 42 | J5-5 | `link_tx`（1Mbps） |
+| RP2040-Zero | 5V（VSYS） | | 5V | J5-1 | ショットキーダイオードを通す（アノードが Tang Nano 側） |
+| RP2040-Zero | GND | | GND | J5-2 | |
+| ブザー | 端子 1 | ← | 75 | J6-3 | `beep_p`（100Ω を直列） |
+| ブザー | 端子 2 | ← | 76 | J5-3 | `beep_n`（100Ω を直列、逆相） |
+| キーボード | 595#1 SER(14) | ← | 73 | J6-1 | `kbd_ser` |
+| キーボード | 595 SRCLK(11)・165 CLK(2) | ← | 74 | J6-2 | `kbd_clk` |
+| キーボード | 595 RCLK(12)・165 SH/LD(1) | ← | 77 | J6-5 | `kbd_lat` |
+| キーボード | 165 QH(9) | → | 30 | J6-13 | `kbd_qh` |
+| キーボード | VCC / GND | | 3.3V / GND | J6-19 / J6-20 | **3.3V で給電する**（5V だと FPGA に 5V が入る） |
+| シリアル端末 | — | | 基板の USB-C | | BL616 の USB シリアル（配線不要） |
+
+向きは FPGA から見て「←」が出力、「→」が入力。外付けの部品は無くても動く
+（`link_rx` はプルアップ、`kbd_qh` はプルダウン）。ピンの正本は `constr/pce500_hw.cst`、
+ヘッダの他の使い道は [docs/BOARD.md](docs/BOARD.md)。
+
+OLED の CLK と DIN を取り違えると、画面は黒いままで何も出ない。
 
 ## 開発環境
 

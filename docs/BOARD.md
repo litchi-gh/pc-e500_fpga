@@ -3,6 +3,8 @@
 Tang Nano 20K に OLED・RP2040-Zero・ブザー・キーボードを外付けする構成の配線。
 ピンの正本は `constr/pce500_hw.cst`。
 
+![配線図](images/wiring.svg)
+
 ## ボード
 
 Sipeed Tang Nano 20K（Gowin GW2AR-18 / GW2AR-LV18QN88C8/I7）
