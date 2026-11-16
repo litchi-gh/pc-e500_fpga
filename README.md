@@ -7,6 +7,7 @@ Sipeed Tang Nano 20K（Gowin GW2AR-18）上に FPGA で実装するプロジェ�
 **開発は終了している。** 本リポジトリは最終状態のスナップショットとして残す。
 
 <p>
+  <img src="docs/images/oled_main_menu.jpg" alt="OLED に PC-E500 の MAIN MENU が表示されている様子（圧電ブザーと Tang Nano 20K を配線）" height="360">
   <img src="docs/images/tang_nano_20k.jpg" alt="Tang Nano 20K に OLED・RP2040-Zero・ブザーの線をつないだところ" height="360">
 </p>
 
