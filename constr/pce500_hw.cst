@@ -1,0 +1,88 @@
+// Tang Nano 20K 用ピン制約（実機の最上位 pce500_hw）
+// 出典: Sipeed TangNano-20K-example の hdmi/src/hdmi.cst と
+//       nestang/src/nestang.cst、および Datasheet v1.3 の Pinout。
+//
+// SDRAM（O_sdram_* / IO_sdram_dq）はパッケージ内蔵（SIP）で、
+// ポート名が決まっていれば EDA が自動で配置する。ここには書かない。
+
+IO_LOC  "clk"     4;
+IO_PORT "clk"     IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+
+// S1。押すと H になる（内部プルダウン）
+IO_LOC  "rst_btn" 88;
+IO_PORT "rst_btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN SINGLE_RESISTOR=ON BANK_VCCIO=3.3;
+
+// microSD。SPI モードで使うので CS は DAT3、MOSI は CMD、MISO は DAT0。
+// DAT1/DAT2 は使わないが、浮かせるとカードが SD モードと誤認することが
+// あるので H に固定して出す。
+IO_LOC  "sd_clk"  83;
+IO_PORT "sd_clk"  IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC  "sd_cmd"  82;
+IO_PORT "sd_cmd"  IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "sd_dat0" 84;
+IO_PORT "sd_dat0" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "sd_dat1" 85;
+IO_PORT "sd_dat1" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "sd_dat2" 80;
+IO_PORT "sd_dat2" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "sd_dat3" 81;
+IO_PORT "sd_dat3" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// 基板の BL616 が USB シリアルとして見える。PC のターミナルから打った文字が
+// ここに届く（出典: Sipeed の uart サンプル。TX は 69 だが今は使わない）。
+IO_LOC  "uart_rx" 70;
+IO_PORT "uart_rx" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "uart_tx" 69;
+IO_PORT "uart_tx" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// RP2040 とのつなぎ（UART 1Mbps、docs/SERIAL.md）。
+// 受ける側は RP2040 がつながっていないとき H（何も届かない）になるようプルアップ。
+// 外付けのプルダウンは付けないこと（受ける側が L に寄る）。
+IO_LOC  "link_rx" 31;
+IO_PORT "link_rx" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "link_tx" 42;
+IO_PORT "link_tx" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+
+// OLED（SSD1322）。4 線 SPI + リセット。
+IO_LOC  "oled_sclk"  25;
+IO_PORT "oled_sclk"  IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "oled_sdin"  26;
+IO_PORT "oled_sdin"  IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "oled_dc"    27;
+IO_PORT "oled_dc"    IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "oled_cs_n"  28;
+IO_PORT "oled_cs_n"  IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC  "oled_res_n" 29;
+IO_PORT "oled_res_n" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+
+// ブザー。圧電素子を 2 本で逆相に駆動する（各ピンに 100Ω を直列）。
+IO_LOC  "beep_p" 75;
+IO_PORT "beep_p" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "beep_n" 76;
+IO_PORT "beep_n" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+
+// オンボード LED（負論理）
+IO_LOC  "led_n[0]" 15;
+IO_LOC  "led_n[1]" 16;
+IO_LOC  "led_n[2]" 17;
+IO_LOC  "led_n[3]" 18;
+IO_LOC  "led_n[4]" 19;
+IO_LOC  "led_n[5]" 20;
+IO_PORT "led_n[0]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "led_n[1]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "led_n[2]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "led_n[3]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "led_n[4]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "led_n[5]" IO_TYPE=LVCMOS33 DRIVE=8;
+
+// 本物のキーボード（docs/KEYBOARD.md）。74HC595 x 2 で KO0〜KO11、74HC165 で KI0〜KI7。
+// 4 本とも基板上でほかにつながっていない線（30 は LCD コネクタだけ、73/74 はヘッダだけ、77 は LCD_CK だけ）。
+IO_LOC  "kbd_ser"   73;
+IO_PORT "kbd_ser"   IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "kbd_clk"   74;
+IO_PORT "kbd_clk"   IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC  "kbd_lat"   77;
+IO_PORT "kbd_lat"   IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+// 165 の QH。キーボードをつないでいないときは L（内部プルダウン）
+IO_LOC  "kbd_qh"    30;
+IO_PORT "kbd_qh"    IO_TYPE=LVCMOS33 PULL_MODE=DOWN;

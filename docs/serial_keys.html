@@ -1,0 +1,332 @@
+<title>PC-E500 キー早見表</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=BIZ+UDPGothic:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* 本体の濃紺の筐体と、液晶の黄緑がかった灰色。表は左にポケコンのキー、右に端末で押すもの */
+:root {
+  --bg: #eef0f3;
+  --panel: #ffffff;
+  --ink: #1d2433;
+  --muted: #5b6475;
+  --line: #d5d9e1;
+  --body: #232b3d;          /* 本体の色。見出しの帯に使う */
+  --body-ink: #e9ecf2;
+  --lcd: #b9c2a3;           /* 液晶 */
+  --lcd-ink: #262c1c;
+  --accent: #c2410c;        /* 注意の印 */
+  --key: #f7f8fa;
+  --key-edge: #b8bfcc;
+  --code: #ecebf7;
+  --code-ink: #3b3a73;
+  --font-dot: "DotGothic16", "MS Gothic", monospace;
+  --font-body: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", "Menlo", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141824; --panel: #1c2130; --ink: #e4e7ee; --muted: #9aa3b5; --line: #2f3647;
+    --body: #0d1019; --body-ink: #e4e7ee; --lcd: #8f9a78; --lcd-ink: #1a1f12;
+    --accent: #fb923c; --key: #2a3042; --key-edge: #414a60; --code: #272a45; --code-ink: #c3c1f5;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141824; --panel: #1c2130; --ink: #e4e7ee; --muted: #9aa3b5; --line: #2f3647;
+  --body: #0d1019; --body-ink: #e4e7ee; --lcd: #8f9a78; --lcd-ink: #1a1f12;
+  --accent: #fb923c; --key: #2a3042; --key-edge: #414a60; --code: #272a45; --code-ink: #c3c1f5;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+}
+.wrap {
+  max-width: 980px; margin: 0 auto;
+  padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px;
+}
+
+header { display: grid; gap: 14px; }
+.lcd {
+  background: var(--lcd); color: var(--lcd-ink);
+  font-family: var(--font-dot); border-radius: 6px;
+  padding: 14px 18px; border: 6px solid var(--body);
+  display: grid; gap: 2px;
+}
+.lcd h1 { margin: 0; font-size: clamp(22px, 4.5vw, 32px); font-weight: 400; letter-spacing: .04em; text-wrap: balance; }
+.lcd p { margin: 0; font-size: 14px; }
+.lead { margin: 0; color: var(--muted); max-width: 65ch; }
+
+.notice {
+  background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  border-radius: 6px; padding: 16px 18px; display: grid; gap: 8px;
+}
+.notice h2 { margin: 0; font-size: 16px; color: var(--accent); }
+.notice ol, .notice ul { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; }
+.notice p { margin: 0; }
+
+.tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.tools label { font-weight: 700; font-size: 14px; }
+#q {
+  flex: 1 1 240px; min-width: 0; font: inherit; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px;
+}
+#q:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#count { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+section { display: grid; gap: 10px; }
+section h2 {
+  margin: 0; font-size: 15px; letter-spacing: .06em;
+  background: var(--body); color: var(--body-ink);
+  padding: 6px 12px; border-radius: 4px; justify-self: start;
+}
+section > p { margin: 0; color: var(--muted); font-size: 14px; max-width: 70ch; }
+.table-box { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; min-width: 560px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 12px; letter-spacing: .08em; color: var(--muted); font-weight: 700; background: var(--bg); }
+td.pk { width: 22%; font-family: var(--font-dot); font-size: 17px; white-space: nowrap; }
+td.how { width: 38%; }
+td.seq { width: 22%; }
+td.note { color: var(--muted); font-size: 13px; }
+
+kbd {
+  font-family: var(--font-body); font-size: 13px; font-weight: 700;
+  display: inline-block; min-width: 1.9em; text-align: center;
+  padding: 1px 7px; margin: 1px 0;
+  background: var(--key); color: var(--ink);
+  border: 1px solid var(--key-edge); border-bottom-width: 3px; border-radius: 5px;
+  white-space: nowrap;
+}
+.or { color: var(--muted); font-size: 12px; margin: 0 6px; }
+code {
+  font-family: var(--font-mono); font-size: 12.5px;
+  background: var(--code); color: var(--code-ink);
+  padding: 1px 6px; border-radius: 4px; white-space: nowrap;
+}
+.tag {
+  display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .04em;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0 7px; margin-left: 6px;
+  vertical-align: 1px;
+}
+
+.symbols { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.sym {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+  padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.sym b { font-family: var(--font-mono); font-size: 18px; }
+.sym span { color: var(--muted); font-size: 12px; text-align: right; }
+
+footer { color: var(--muted); font-size: 13px; display: grid; gap: 4px; }
+footer p { margin: 0; }
+.hide { display: none; }
+@media (max-width: 520px) { td.pk { font-size: 15px; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="lcd">
+      <h1>PC-E500 キー早見表</h1>
+      <p>Tera Term → Tang Nano 20K（USB シリアル 115200bps）</p>
+    </div>
+    <p class="lead">シリアル端末から PC-E500 のキーを押すときの対応表です。英数字と記号はそのまま打てます。下の表は、本体にしかないキーや、端末のキーに割り当てたものです。
+      どの端末のキーでも、ポケコン側では 1 回押して離す動きになります（1 文字 0.1 秒）。</p>
+  </header>
+
+  <div class="notice" id="setup">
+    <h2>最初に Tera Term の設定を 1 つ変える</h2>
+    <p>Alt + 文字のキー（SIN・COS・STO など）は、Alt を押したとき Tera Term が ESC を付けて送る設定でないと届きません。
+      いまの <code>TERATERM.INI</code> は <code>MetaKey=off</code> です。</p>
+    <ol>
+      <li>Tera Term の <b>設定 → キーボード</b> を開く</li>
+      <li><b>Meta キー</b> を <b>on</b> にして OK</li>
+      <li><b>設定 → 設定の保存</b> で残す（次回からもそのまま）</li>
+    </ol>
+    <p>Meta キーを変えたくないときも、OFF は <kbd>Ctrl</kbd>+<kbd>O</kbd>、ON/BRK は <kbd>Esc</kbd> で押せます。</p>
+  </div>
+
+  <div class="tools">
+    <label for="q">さがす</label>
+    <input id="q" type="search" placeholder="例: SIN、OFF、RESET、↕、明るく、F5" autocomplete="off">
+    <span id="count" aria-live="polite"></span>
+  </div>
+
+  <section>
+    <h2>電源・リセット</h2>
+    <div class="table-box"><table>
+      <thead><tr><th>ポケコン</th><th>Tera Term で押す</th><th>送る符号</th><th>メモ</th></tr></thead>
+      <tbody>
+        <tr><td class="pk">ON / BRK</td><td class="how"><kbd>Esc</kbd><span class="or">または</span><kbd>Ctrl</kbd>+<kbd>C</kbd><span class="or">または</span><kbd>Alt</kbd>+<kbd>B</kbd></td><td class="seq"><code>ESC</code> <code>03</code> <code>ESC b</code></td><td class="note">OFF からの起動もこれ。実行中のプログラムを止める</td></tr>
+        <tr><td class="pk">OFF</td><td class="how"><kbd>Ctrl</kbd>+<kbd>O</kbd><span class="or">または</span><kbd>Alt</kbd>+<kbd>o</kbd><span class="or">または</span><kbd>Alt</kbd>+<kbd>0</kbd></td><td class="seq"><code>0F</code> <code>ESC o</code> <code>ESC 0</code></td><td class="note">OFF のたびに内蔵 RAM・カードを SD に保存。USB を抜く前に押す。Alt は小文字の o（大文字 O は F1〜F5 と重なる）</td></tr>
+        <tr><td class="pk">RESET</td><td class="how"><kbd>Ctrl</kbd>+<kbd>R</kbd><span class="tag">新しい版</span></td><td class="seq"><code>12</code></td><td class="note">裏の RESET ボタン。SC62015 だけをリセットし、内蔵 RAM・カードのプログラムは残る。固まったとき用</td></tr>
+        <tr><td class="pk">ALL RESET</td><td class="how"><kbd>F12</kbd><span class="or">または</span><kbd>Alt</kbd>+<kbd>Ctrl</kbd>+<kbd>R</kbd><span class="tag">新しい版</span></td><td class="seq"><code>ESC [24~</code> <code>ESC 12</code></td><td class="note">実機の「ON を押したまま RESET」。ROM が「スベテノ データヲ ショウキョ シマスカ?」と聞くので、消すなら <kbd>Y</kbd>、やめるなら <kbd>N</kbd></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>OLED の明るさとメンテナンスメニュー</h2>
+    <p>ポケコンのキーは押さず、OLED の明るさだけを変えます。16 段階。PageUp / PageDown の変更は電源を切ると戻ります（残したいときは F11 のメニューで保存）。Tera Term は Ctrl+↑↓ を画面のスクロールに使うので、PageUp / PageDown を使ってください。</p>
+    <div class="table-box"><table>
+      <thead><tr><th>すること</th><th>Tera Term で押す</th><th>送る符号</th><th>メモ</th></tr></thead>
+      <tbody>
+        <tr><td class="pk">明るく</td><td class="how"><kbd>PageUp</kbd><span class="tag">新しい版</span></td><td class="seq"><code>ESC [5~</code></td><td class="note">Ctrl+↑（<code>ESC [1;5A</code>）を送る端末ならそれでも効く</td></tr>
+        <tr><td class="pk">暗く</td><td class="how"><kbd>PageDown</kbd><span class="tag">新しい版</span></td><td class="seq"><code>ESC [6~</code></td><td class="note">Ctrl+↓（<code>ESC [1;5B</code>）でも効く</td></tr>
+        <tr><td class="pk">メニュー</td><td class="how"><kbd>F11</kbd><span class="or">または</span><kbd>F10</kbd><span class="tag">新しい版</span></td><td class="seq"><code>ESC [23~</code> <code>ESC [21~</code></td><td class="note">メンテナンスメニューを開く（明るさ・内蔵 RAM・RAM カードを変えて CONFIG.TXT に保存）。メニューの中は ↑↓ ←→ Enter、Esc か F11 で閉じる。Tera Term は F10 を Windows のメニュー操作に取られることがあるので F11 を使う</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>モード・メニュー</h2>
+    <div class="table-box"><table>
+      <thead><tr><th>ポケコン</th><th>Tera Term で押す</th><th>送る符号</th><th>メモ</th></tr></thead>
+      <tbody>
+        <tr><td class="pk">↕</td><td class="how"><kbd>Home</kbd></td><td class="seq"><code>ESC [1~</code></td><td class="note">MENU の上のキー。メニュー下段（PF1〜PF5 の割り当て）のページを切り替える。キー行列では TEXT と呼ばれる位置。<code>ESC [H</code> と <code>ESC O H</code> も受け付ける</td></tr>
+        <tr><td class="pk">MENU</td><td class="how"><kbd>F6</kbd><span class="or">または</span><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td class="seq"><code>ESC [17~</code> <code>0E</code></td><td class="note"></td></tr>
+        <tr><td class="pk">BASIC</td><td class="how"><kbd>F7</kbd><span class="or">または</span><kbd>Ctrl</kbd>+<kbd>B</kbd></td><td class="seq"><code>ESC [18~</code> <code>02</code></td><td class="note">押すたびに RUN / PRO が切り替わる</td></tr>
+        <tr><td class="pk">2ndF</td><td class="how"><kbd>F8</kbd><span class="or">または</span><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td class="seq"><code>ESC [19~</code> <code>06</code></td><td class="note"></td></tr>
+        <tr><td class="pk">カナ</td><td class="how"><kbd>F9</kbd><span class="or">または</span><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td class="seq"><code>ESC [20~</code> <code>0B</code></td><td class="note"></td></tr>
+        <tr><td class="pk">CAPS</td><td class="how"><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td class="seq"><code>0C</code></td><td class="note">英字の大文字・小文字はこれで決まる（端末の Shift は関係しない）</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>画面下の F1〜F5（PF キー）</h2>
+    <p>Tera Term は PC の F1〜F4 を PF1〜PF4 として、F5 は別の形で送ります。どちらも受け付けます。画面を作り直すキーなので、押したあと 1 秒ほどは次の文字が落ちることがあります（実機でも同じ）。</p>
+    <div class="table-box"><table>
+      <thead><tr><th>ポケコン</th><th>Tera Term で押す</th><th>送る符号</th><th>メモ</th></tr></thead>
+      <tbody>
+        <tr><td class="pk">F1</td><td class="how"><kbd>F1</kbd></td><td class="seq"><code>ESC O P</code></td><td class="note"><code>NEW CARD</code> の初期化もこれ</td></tr>
+        <tr><td class="pk">F2</td><td class="how"><kbd>F2</kbd></td><td class="seq"><code>ESC O Q</code></td><td class="note"></td></tr>
+        <tr><td class="pk">F3</td><td class="how"><kbd>F3</kbd></td><td class="seq"><code>ESC O R</code></td><td class="note"></td></tr>
+        <tr><td class="pk">F4</td><td class="how"><kbd>F4</kbd></td><td class="seq"><code>ESC O S</code></td><td class="note"></td></tr>
+        <tr><td class="pk">F5</td><td class="how"><kbd>F5</kbd><span class="tag">新しい版</span></td><td class="seq"><code>ESC [15~</code></td><td class="note">2026-10-21 より前のビットストリームでは効かない。<code>ESC O T</code> と <code>ESC [11~</code>〜<code>[14~</code> も受け付ける</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>入力・編集</h2>
+    <div class="table-box"><table>
+      <thead><tr><th>ポケコン</th><th>Tera Term で押す</th><th>送る符号</th><th>メモ</th></tr></thead>
+      <tbody>
+        <tr><td class="pk">ENTER</td><td class="how"><kbd>Enter</kbd></td><td class="seq"><code>0D</code></td><td class="note">CR+LF で送っても 1 回（LF は捨てる）</td></tr>
+        <tr><td class="pk">↑ ↓ → ←</td><td class="how"><kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> <kbd>←</kbd></td><td class="seq"><code>ESC [A</code>〜<code>[D</code></td><td class="note"><code>ESC O A</code>〜<code>D</code> も受け付ける</td></tr>
+        <tr><td class="pk">INS</td><td class="how"><kbd>Insert</kbd></td><td class="seq"><code>ESC [2~</code></td><td class="note"></td></tr>
+        <tr><td class="pk">DEL</td><td class="how"><kbd>Delete</kbd></td><td class="seq"><code>7F</code></td><td class="note">Tera Term の設定（Delete キーで DEL を送る）による。<code>ESC [3~</code> でも同じ</td></tr>
+        <tr><td class="pk">BS</td><td class="how"><kbd>Backspace</kbd></td><td class="seq"><code>08</code></td><td class="note"></td></tr>
+        <tr><td class="pk">SPACE</td><td class="how"><kbd>Space</kbd></td><td class="seq"><code>20</code></td><td class="note"></td></tr>
+        <tr><td class="pk">^（べき乗）</td><td class="how"><kbd>^</kbd></td><td class="seq"><code>5E</code></td><td class="note">本体の <span style="font-family:var(--font-dot)">^</span> キー</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>関数キー（Alt + 文字）</h2>
+    <p>本体の右側にある関数キーです。Meta キーを on にした Tera Term で、Alt を押しながら文字を打ちます。大文字・小文字は問いません。</p>
+    <div class="table-box"><table>
+      <thead><tr><th>ポケコン</th><th>Tera Term で押す</th><th>送る符号</th><th>メモ</th></tr></thead>
+      <tbody>
+        <tr><td class="pk">SIN</td><td class="how"><kbd>Alt</kbd>+<kbd>S</kbd></td><td class="seq"><code>ESC s</code></td><td class="note"></td></tr>
+        <tr><td class="pk">COS</td><td class="how"><kbd>Alt</kbd>+<kbd>C</kbd></td><td class="seq"><code>ESC c</code></td><td class="note"></td></tr>
+        <tr><td class="pk">TAN</td><td class="how"><kbd>Alt</kbd>+<kbd>T</kbd></td><td class="seq"><code>ESC t</code></td><td class="note"></td></tr>
+        <tr><td class="pk">LN</td><td class="how"><kbd>Alt</kbd>+<kbd>N</kbd></td><td class="seq"><code>ESC n</code></td><td class="note"></td></tr>
+        <tr><td class="pk">LOG</td><td class="how"><kbd>Alt</kbd>+<kbd>G</kbd></td><td class="seq"><code>ESC g</code></td><td class="note"></td></tr>
+        <tr><td class="pk">√</td><td class="how"><kbd>Alt</kbd>+<kbd>Q</kbd></td><td class="seq"><code>ESC q</code></td><td class="note"></td></tr>
+        <tr><td class="pk">x²</td><td class="how"><kbd>Alt</kbd>+<kbd>2</kbd></td><td class="seq"><code>ESC 2</code></td><td class="note"></td></tr>
+        <tr><td class="pk">1/x</td><td class="how"><kbd>Alt</kbd>+<kbd>I</kbd></td><td class="seq"><code>ESC i</code></td><td class="note"></td></tr>
+        <tr><td class="pk">EXP</td><td class="how"><kbd>Alt</kbd>+<kbd>E</kbd></td><td class="seq"><code>ESC e</code></td><td class="note"></td></tr>
+        <tr><td class="pk">HYP</td><td class="how"><kbd>Alt</kbd>+<kbd>H</kbd></td><td class="seq"><code>ESC h</code></td><td class="note"></td></tr>
+        <tr><td class="pk">DEG</td><td class="how"><kbd>Alt</kbd>+<kbd>D</kbd></td><td class="seq"><code>ESC d</code></td><td class="note"></td></tr>
+        <tr><td class="pk">HEX</td><td class="how"><kbd>Alt</kbd>+<kbd>X</kbd></td><td class="seq"><code>ESC x</code></td><td class="note"></td></tr>
+        <tr><td class="pk">FSE</td><td class="how"><kbd>Alt</kbd>+<kbd>F</kbd></td><td class="seq"><code>ESC f</code></td><td class="note">2ndF（<kbd>Ctrl</kbd>+<kbd>F</kbd>）とは別</td></tr>
+        <tr><td class="pk">+/-</td><td class="how"><kbd>Alt</kbd>+<kbd>P</kbd></td><td class="seq"><code>ESC p</code></td><td class="note"></td></tr>
+        <tr><td class="pk">RCL</td><td class="how"><kbd>Alt</kbd>+<kbd>R</kbd></td><td class="seq"><code>ESC r</code></td><td class="note"></td></tr>
+        <tr><td class="pk">STO</td><td class="how"><kbd>Alt</kbd>+<kbd>M</kbd></td><td class="seq"><code>ESC m</code></td><td class="note">M = Memory</td></tr>
+        <tr><td class="pk">C・CE</td><td class="how"><kbd>Alt</kbd>+<kbd>Z</kbd></td><td class="seq"><code>ESC z</code></td><td class="note"></td></tr>
+        <tr><td class="pk">STAT</td><td class="how"><kbd>Alt</kbd>+<kbd>A</kbd></td><td class="seq"><code>ESC a</code></td><td class="note"></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>次のキーに SHIFT / CTRL を足す</h2>
+    <p>本体の SHIFT や CTRL を押したまま別のキーを押す操作です。次に打つ 1 キーだけに効きます。</p>
+    <div class="table-box"><table>
+      <thead><tr><th>ポケコン</th><th>Tera Term で押す</th><th>送る符号</th><th>メモ</th></tr></thead>
+      <tbody>
+        <tr><td class="pk">SHIFT + ○</td><td class="how"><kbd>Alt</kbd>+<kbd>J</kbd> のあとにキー</td><td class="seq"><code>ESC j</code></td><td class="note">例: <kbd>Alt</kbd>+<kbd>J</kbd> → <kbd>Alt</kbd>+<kbd>S</kbd> で SHIFT + SIN（sin⁻¹）</td></tr>
+        <tr><td class="pk">CTRL + ○</td><td class="how"><kbd>Alt</kbd>+<kbd>K</kbd> のあとにキー</td><td class="seq"><code>ESC k</code></td><td class="note">例: <kbd>Alt</kbd>+<kbd>K</kbd> → <kbd>A</kbd> で CTRL + A</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="symbols">
+    <h2>SHIFT が要る記号（そのまま打てば自動）</h2>
+    <p>本体では SHIFT と一緒に押す記号です。端末から打てば、SHIFT を先に押してから文字のキーを押す動きに自動でなります。</p>
+    <div class="symbols">
+      <div class="sym"><b>!</b><span>SHIFT+Q</span></div>
+      <div class="sym"><b>"</b><span>SHIFT+W</span></div>
+      <div class="sym"><b>#</b><span>SHIFT+E</span></div>
+      <div class="sym"><b>$</b><span>SHIFT+R</span></div>
+      <div class="sym"><b>%</b><span>SHIFT+T</span></div>
+      <div class="sym"><b>&amp;</b><span>SHIFT+Y</span></div>
+      <div class="sym"><b>'</b><span>SHIFT+U</span></div>
+      <div class="sym"><b>&lt;</b><span>SHIFT+I</span></div>
+      <div class="sym"><b>&gt;</b><span>SHIFT+O</span></div>
+      <div class="sym"><b>@</b><span>SHIFT+P</span></div>
+      <div class="sym"><b>[</b><span>SHIFT+A</span></div>
+      <div class="sym"><b>]</b><span>SHIFT+S</span></div>
+      <div class="sym"><b>{</b><span>SHIFT+D</span></div>
+      <div class="sym"><b>}</b><span>SHIFT+F</span></div>
+      <div class="sym"><b>\</b><span>SHIFT+G（¥）</span></div>
+      <div class="sym"><b>|</b><span>SHIFT+H</span></div>
+      <div class="sym"><b>~</b><span>SHIFT+J</span></div>
+      <div class="sym"><b>_</b><span>SHIFT+K</span></div>
+      <div class="sym"><b>`</b><span>SHIFT+M</span></div>
+      <div class="sym"><b>?</b><span>SHIFT+ ,</span></div>
+      <div class="sym"><b>:</b><span>SHIFT+ ;</span></div>
+    </div>
+    <p>そのまま打てる記号: <code>. / * - + = ( ) , ;</code> と数字・英字。それ以外の文字（全角文字など）は無視します。</p>
+  </section>
+
+  <footer>
+    <p>出典: <code>rtl/kbd/serial_keys.v</code>（送る符号の解釈）と、このパソコンの Tera Term 5 の <code>KEYBOARD.CNF</code>・<code>TERATERM.INI</code>（どのキーが何を送るか）。</p>
+    <p>押し方の速さ: 1 キー 60ms 押して 40ms 離す。速く打ったぶんは 256 文字まで溜めて順に押す。ESC のあと 30ms 何も来なければ単独の Esc（ON/BRK）とみなす。</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var q = document.getElementById('q');
+  var count = document.getElementById('count');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('tbody tr'));
+  var syms = Array.prototype.slice.call(document.querySelectorAll('.sym'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section'));
+  function norm(s) { return s.toLowerCase().replace(/\s+/g, ''); }
+  rows.forEach(function (r) { r.dataset.t = norm(r.textContent); });
+  syms.forEach(function (s) { s.dataset.t = norm(s.textContent); });
+  function apply() {
+    var w = norm(q.value);
+    var shown = 0;
+    rows.forEach(function (r) { var ok = !w || r.dataset.t.indexOf(w) >= 0; r.classList.toggle('hide', !ok); if (ok) shown++; });
+    syms.forEach(function (s) { var ok = !w || s.dataset.t.indexOf(w) >= 0; s.classList.toggle('hide', !ok); if (ok) shown++; });
+    sections.forEach(function (sec) {
+      var any = sec.querySelector('tbody tr:not(.hide), .sym:not(.hide)');
+      sec.classList.toggle('hide', !any);
+    });
+    count.textContent = w ? shown + ' 件' : '';
+  }
+  q.addEventListener('input', apply);
+})();
+</script>

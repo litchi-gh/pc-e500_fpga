@@ -1,0 +1,29 @@
+# Gowin のコマンドラインビルド出力
+build/
+*.gprj.user
+
+# シミュレーション生成物
+obj_dir/
+sim/out/
+sim/cpu/vectors/
+*.vcd
+*.fst
+
+# ROM / RAM イメージ（著作物。リポジトリに含めない）
+rom/*
+!rom/README.md
+*.rom
+*.bin
+*.img
+
+# 基板の資料（Sipeed の配布物。手元にだけ置く）
+docs/*.pdf
+
+# ツールのバイナリ
+tools/*.exe
+
+# OS / エディタ
+Thumbs.db
+desktop.ini
+.vscode/
+__pycache__/
